@@ -1,0 +1,29 @@
+services:
+  database:
+    image: postgres:18
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - 15432:5432
+    networks:
+      - spring-net
+    volumes:
+      - ${PWD}/db-data/:/var/lib/postgresql/18/data/
+
+  pgadmin:
+    image: dpage/pgadmin4
+    ports:
+      - 15433:80
+    env_file:
+      - .env
+    depends_on:
+      - database
+    networks:
+      - spring-net
+    volumes:
+      - ${PWD}/pgadmin-data/:/var/lib/pgadmin/
+
+networks:
+  spring-net:
+    driver: bridge
